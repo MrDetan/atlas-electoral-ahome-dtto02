@@ -1,5 +1,5 @@
 /* Service Worker — Atlas Electoral 2024 Unificado (Ahome + Distrito 02 Offline PWA) */
-const CACHE_NAME = "atlas-unificado-v4";
+const CACHE_NAME = "atlas-unificado-v5";
 
 const CORE_ASSETS = [
   "./",
