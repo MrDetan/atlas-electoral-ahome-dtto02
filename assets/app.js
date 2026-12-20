@@ -1144,6 +1144,7 @@
     state.resumen = state.datasets[elec].resumen;
 
     document.querySelectorAll(".elec-btn").forEach((b) => b.classList.toggle("active", b.dataset.election === elec));
+    document.querySelectorAll(".tutorial-map-btn").forEach((b) => b.classList.toggle("active", b.dataset.chooseMap === elec));
 
     if (elec === "df02" && state.mapGeoScope === "AHOME") state.mapGeoScope = "ALL";
     else if (elec === "ayun" && state.mapGeoScope === "ALL") state.mapGeoScope = "AHOME";
@@ -1585,13 +1586,28 @@
     const closeTutBtn = document.getElementById("btn-close-tutorial");
     const xTutBtn = document.getElementById("btn-x-tutorial");
     if (tutModal) {
-      const openTut = () => tutModal.classList.remove("hidden");
+      const openTut = () => {
+        document.querySelectorAll(".tutorial-map-btn").forEach((b) =>
+          b.classList.toggle("active", b.dataset.chooseMap === state.election)
+        );
+        tutModal.classList.remove("hidden");
+      };
       const closeTut = () => {
         tutModal.classList.add("hidden");
         try {
           localStorage.setItem("atlas_tutorial_seen_v1", "1");
         } catch (_) {}
       };
+      document.querySelectorAll(".tutorial-map-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const chosen = btn.dataset.chooseMap;
+          setElection(chosen);
+          try {
+            localStorage.setItem("atlas_default_map_v1", chosen);
+          } catch (_) {}
+          closeTut();
+        });
+      });
       if (openTutBtn) openTutBtn.addEventListener("click", openTut);
       if (closeTutBtn) closeTutBtn.addEventListener("click", closeTut);
       if (xTutBtn) xTutBtn.addEventListener("click", closeTut);
@@ -1606,8 +1622,12 @@
       try {
         seenTut = localStorage.getItem("atlas_tutorial_seen_v1") === "1";
       } catch (_) {}
-      if (!seenTut && window.innerWidth > 767) {
-        openTut();
+      if (!seenTut) {
+        if (window.innerWidth > 767) {
+          openTut();
+        } else if (dismissMobileNoticeBtn) {
+          dismissMobileNoticeBtn.addEventListener("click", () => openTut(), { once: true });
+        }
       }
     }
 
@@ -1641,7 +1661,12 @@
         state.datasets.df02 = { geojson: dfGeo, resumen: dfRes };
       }
 
-      setElection("ayun");
+      let initialElec = "ayun";
+      try {
+        const saved = localStorage.getItem("atlas_default_map_v1");
+        if (saved === "ayun" || saved === "df02") initialElec = saved;
+      } catch (_) {}
+      setElection(initialElec);
       state.map.setView([25.81, -108.99], 12);
       document.getElementById("map-loader").classList.add("hidden");
     } catch (err) {

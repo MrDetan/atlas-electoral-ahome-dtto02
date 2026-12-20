@@ -2301,3 +2301,68 @@ body {
   width: 100%;
   justify-content: center;
 }
+
+.tutorial-map-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.tutorial-picker-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-primary);
+}
+
+.tutorial-map-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.tutorial-map-btn {
+  text-align: left;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-strong);
+  color: var(--text-primary);
+  padding: 10px 11px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-family: var(--font-sans);
+  transition: border-color 0.14s ease, background 0.14s ease;
+}
+
+.tutorial-map-btn strong {
+  font-family: var(--font-display);
+  font-size: 0.84rem;
+  text-transform: uppercase;
+}
+
+.tutorial-map-btn span {
+  font-size: 0.69rem;
+  color: var(--text-muted);
+}
+
+.tutorial-map-btn:hover {
+  border-color: var(--text-primary);
+  background: var(--bg-hover);
+}
+
+.tutorial-map-btn.active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.tutorial-map-btn.active strong {
+  color: var(--accent-text);
+}
+
+@media (max-width: 520px) {
+  .tutorial-map-grid {
+    grid-template-columns: 1fr;
+  }
+}
