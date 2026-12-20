@@ -1579,6 +1579,38 @@
       });
     }
 
+    // Pop-up tutorial corto + descarga PDF de fórmulas
+    const tutModal = document.getElementById("tutorial-modal");
+    const openTutBtn = document.getElementById("btn-open-tutorial");
+    const closeTutBtn = document.getElementById("btn-close-tutorial");
+    const xTutBtn = document.getElementById("btn-x-tutorial");
+    if (tutModal) {
+      const openTut = () => tutModal.classList.remove("hidden");
+      const closeTut = () => {
+        tutModal.classList.add("hidden");
+        try {
+          localStorage.setItem("atlas_tutorial_seen_v1", "1");
+        } catch (_) {}
+      };
+      if (openTutBtn) openTutBtn.addEventListener("click", openTut);
+      if (closeTutBtn) closeTutBtn.addEventListener("click", closeTut);
+      if (xTutBtn) xTutBtn.addEventListener("click", closeTut);
+      tutModal.addEventListener("click", (e) => {
+        if (e.target === tutModal) closeTut();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && !tutModal.classList.contains("hidden")) closeTut();
+      });
+
+      let seenTut = false;
+      try {
+        seenTut = localStorage.getItem("atlas_tutorial_seen_v1") === "1";
+      } catch (_) {}
+      if (!seenTut && window.innerWidth > 767) {
+        openTut();
+      }
+    }
+
     let resizeTimer = null;
     window.addEventListener("resize", () => {
       clearTimeout(resizeTimer);

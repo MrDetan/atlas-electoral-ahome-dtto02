@@ -1,5 +1,5 @@
 /* Service Worker — Atlas Electoral 2024 Unificado (Ahome + Distrito 02 Offline PWA) */
-const CACHE_NAME = "atlas-unificado-v1";
+const CACHE_NAME = "atlas-unificado-v2";
 
 const CORE_ASSETS = [
   "./",
@@ -13,6 +13,7 @@ const CORE_ASSETS = [
   "./data/atlas_bundle.js",
   "./data/ahome_sabana_casillas_2024_oficial.csv",
   "./data/distrito02_sabana_casillas_2024_oficial.csv",
+  "./data/Metodologia_y_Formulas_Electorales_2024.pdf",
 ];
 
 const CDN_ASSETS = [

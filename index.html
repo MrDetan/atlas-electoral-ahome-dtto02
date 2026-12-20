@@ -87,6 +87,11 @@
             Post-TESIN
           </button>
         </div>
+
+        <button type="button" id="btn-open-tutorial" class="btn-secondary btn-tutorial" title="Tutorial rápido y PDF de fórmulas">
+          <i class="ph-bold ph-book-open-text"></i>
+          <span>Guía / PDF</span>
+        </button>
       </div>
     </header>
 
@@ -551,6 +556,9 @@
             <h2 style="margin-top:8px" id="audit-main-title">Auditoría y Fuentes Oficiales</h2>
           </div>
           <div class="audit-callout-actions">
+            <a href="./data/Metodologia_y_Formulas_Electorales_2024.pdf" download="Metodologia_y_Formulas_Electorales_2024.pdf" class="btn-secondary">
+              <i class="ph-bold ph-file-pdf"></i> Fórmulas (PDF)
+            </a>
             <a id="btn-download-sabana-audit" href="./data/ahome_sabana_casillas_2024_oficial.csv" download="ahome_sabana_casillas_2024_oficial.csv" class="btn-verified">
               <i class="ph-bold ph-file-csv"></i> Sábana Oficial
             </a>
@@ -595,6 +603,48 @@
         </div>
       </div>
     </section>
+  </div>
+
+  <!-- Pop-up tutorial corto + PDF de fórmulas -->
+  <div id="tutorial-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="tutorial-title">
+    <div class="tutorial-card">
+      <div class="tutorial-head">
+        <div>
+          <span class="sec-tag">Guía rápida</span>
+          <h2 id="tutorial-title">Cómo usar el Atlas Electoral</h2>
+        </div>
+        <button type="button" id="btn-x-tutorial" class="btn-icon" aria-label="Cerrar tutorial">
+          <i class="ph-bold ph-x"></i>
+        </button>
+      </div>
+
+      <ol class="tutorial-steps">
+        <li><strong>Cambia de mapa arriba:</strong> alterna entre <code>Alcaldía</code> (477 secc.) y <code>Dip. Fed. 02</code> (484 secc.).</li>
+        <li><strong>Explora capas y secciones:</strong> elige <code>Ganador</code>, <code>Bisagra</code>, <code>Prioridad</code> o <code>Por Partido</code> y toca cualquier sección para ver sus actas por casilla.</li>
+        <li><strong>Consulta vistas:</strong> usa <code>Tablero</code>, <code>Prioridades</code>, <code>Actas</code> y <code>Auditoría</code> (cuadre 0 diferencia contra IEES / INE).</li>
+      </ol>
+
+      <div class="tutorial-pdf-box">
+        <div class="tutorial-pdf-info">
+          <span class="tutorial-pdf-tag"><i class="ph-bold ph-file-pdf"></i> ¿Qué es este PDF?</span>
+          <p>
+            Manual técnico con todas las <strong>fórmulas exactas del conteo</strong>: suma de coaliciones y votos cruzados,
+            participación sin casillas especiales, margen de victoria, descuento Post-Tribunal e <strong>Índice de Prioridad (0–100)</strong>.
+          </p>
+        </div>
+        <a
+          href="./data/Metodologia_y_Formulas_Electorales_2024.pdf"
+          download="Metodologia_y_Formulas_Electorales_2024.pdf"
+          class="btn-verified tutorial-pdf-btn"
+        >
+          <i class="ph-bold ph-download-simple"></i> Descargar PDF de Fórmulas
+        </a>
+      </div>
+
+      <button type="button" id="btn-close-tutorial" class="btn-primary-full">
+        Entendido, ir al mapa
+      </button>
+    </div>
   </div>
 
   <!-- Pop-up informativo solo en teléfonos -->
